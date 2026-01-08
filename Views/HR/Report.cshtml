@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Employees Report";
+}
+@model List<SalarySlipCalc.Models.Employee>
+
+<div class="report-container">
+
+    <!-- Header -->
+    <div class="report-header">
+        <div>
+            <h2>Employees Report</h2>
+            <p class="subtitle">
+                Filter employees by name and department
+            </p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <form method="get" asp-action="Report" class="report-filters">
+
+        <div class="filter-group">
+            <label>Employee Name</label>
+            <input type="text"
+                   name="searchName"
+                   value="@ViewBag.SearchName"
+                   placeholder="Search by name" />
+        </div>
+
+        <div class="filter-group">
+            <label>Department</label>
+            <select name="department">
+                <option value="">All Departments</option>
+                @foreach (var dep in (ViewBag.Departments as List<string> ?? new List<string>()))
+                {
+                    <option value="@dep" selected="@(dep == (string)ViewBag.SelectedDepartment)">
+                        @dep
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">
+                Apply Filters
+            </button>
+
+            <a asp-action="Report" class="btn btn-outline-secondary">
+                Reset
+            </a>
+        </div>
+
+    </form>
+
+    <!-- Table -->
+    <div class="table-responsive report-table-wrapper">
+        <table class="table report-table">
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th class="text-end">Net Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td class="email">@e.IdentityUser?.Email</td>
+                        <td class="name">@e.FullName</td>
+                        <td>
+                            <span class="department-badge">
+                                @e.Department
+                            </span>
+                        </td>
+                        <td>@e.Position</td>
+                        <td class="text-end salary">
+                            @e.NetSalary.ToString("N2")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

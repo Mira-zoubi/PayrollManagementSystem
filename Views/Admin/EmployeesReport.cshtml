@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Employees Report";
+}
+
+@model List<SalarySlipCalc.Models.Employee>
+
+<div class="report-container">
+
+    <!-- Header -->
+    <div class="report-header">
+        <div>
+            <h2>Employees Salary Report</h2>
+            <p class="subtitle">
+                Overview of employee roles and net salary details
+            </p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive report-table-wrapper">
+        <table class="table report-table">
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th>Employee Name</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th class="text-end">Net Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td class="email">@e.IdentityUser?.Email</td>
+                        <td class="name">@e.FullName</td>
+                        <td>
+                            <span class="badge department">
+                                @e.Department
+                            </span>
+                        </td>
+                        <td>@e.Position</td>
+                        <td class="text-end salary">
+                            @e.NetSalary.ToString("N2")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

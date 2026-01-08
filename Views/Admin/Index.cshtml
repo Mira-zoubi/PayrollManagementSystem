@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Header -->
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <p class="subtitle">
+            System administration & role management
+        </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="admin-actions">
+
+        <a asp-action="CreateUser" class="admin-card">
+            <div class="icon">👤</div>
+            <div class="content">
+                <h4>Create User</h4>
+                <p>Add new system users and credentials</p>
+            </div>
+        </a>
+
+        <a asp-action="Users" class="admin-card">
+            <div class="icon">🛡️</div>
+            <div class="content">
+                <h4>Manage Users & Roles</h4>
+                <p>Assign Admin, HR, and Employee permissions</p>
+            </div>
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Salary Slips";
+}
+
+@model List<SalarySlipCalc.Models.Employee>
+
+<div class="salary-slips-container">
+
+    <!-- Header -->
+    <div class="salary-slips-header">
+        <h2>Salary Slips</h2>
+        <p class="subtitle">
+            Administrative view of employee salary breakdowns
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">No salary slips available.</p>
+    }
+    else
+    {
+        @foreach (var e in Model)
+        {
+            <div class="salary-slip">
+
+                <!-- Slip Header -->
+                <div class="slip-header">
+                    <div>
+                        <h4>@e.FullName</h4>
+                        <span class="email">@e.IdentityUser?.Email</span>
+                    </div>
+
+                    <div class="net-salary">
+                        <span>Net Salary</span>
+                        <strong>@e.NetSalary.ToString("N2")</strong>
+                    </div>
+                </div>
+
+                <!-- Employee Info -->
+                <div class="slip-info">
+                    <div>
+                        <label>Department</label>
+                        <span>@e.Department</span>
+                    </div>
+
+                    <div>
+                        <label>Position</label>
+                        <span>@e.Position</span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <!-- Salary  -->
+                <div class="slip-breakdown">
+                    <div class="row-item">
+                        <span>Basic Pay</span>
+                        <span>@e.BasicPay.ToString("N2")</span>
+                    </div>
+
+                    <div class="row-item positive">
+                        <span>Allowances</span>
+                        <span>@e.Allowances.ToString("N2")</span>
+                    </div>
+
+                    <div class="row-item positive">
+                        <span>Bonuses</span>
+                        <span>@e.Bonuses.ToString("N2")</span>
+                    </div>
+
+                    <div class="row-item negative">
+                        <span>Deductions</span>
+                        <span>@e.Deductions.ToString("N2")</span>
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

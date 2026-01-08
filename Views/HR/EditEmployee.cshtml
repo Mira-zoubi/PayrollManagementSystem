@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+@model SalarySlipCalc.Models.Employee
+
+@if (Model == null)
+{
+    <p class="text-danger">Employee not found.</p>
+    return;
+}
+
+<div class="hr-edit-container">
+
+    <!-- Header -->
+    <div class="hr-edit-header">
+        <h2>Edit Employee</h2>
+        <p class="subtitle">
+            Update employee details and salary components
+        </p>
+    </div>
+
+    <form method="post" asp-action="EditEmployee" class="employee-form">
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="IdentityUserId" />
+
+        <!-- Account Info -->
+        <div class="form-section">
+            <h5>Account Information</h5>
+            <p class="user-email">
+                <strong>User Account:</strong> @Model.IdentityUser?.Email
+            </p>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="form-section">
+            <h5>Employee Details</h5>
+
+            <div class="form-group">
+                <label asp-for="FullName"></label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Department"></label>
+                <input asp-for="Department" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Position"></label>
+                <input asp-for="Position" class="form-control" />
+            </div>
+        </div>
+
+        <!-- Salary -->
+        <div class="form-section">
+            <h5>Salary Components</h5>
+
+            <div class="salary-grid">
+                <div class="form-group">
+                    <label asp-for="BasicPay"></label>
+                    <input asp-for="BasicPay" type="number" step="0.01" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Allowances"></label>
+                    <input asp-for="Allowances" type="number" step="0.01" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Bonuses"></label>
+                    <input asp-for="Bonuses" type="number" step="0.01" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Deductions"></label>
+                    <input asp-for="Deductions" type="number" step="0.01" class="form-control" />
+                </div>
+            </div>
+
+            <div class="net-salary-preview">
+                <span>Current Net Salary</span>
+                <strong>@Model.NetSalary.ToString("N2")</strong>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Update Employee
+            </button>
+
+            <a asp-action="Employees" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>

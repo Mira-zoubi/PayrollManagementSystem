@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "User Management";
+}
+
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+<div class="user-management">
+
+    <!-- Header -->
+    <div class="user-header">
+        <h2>User Management</h2>
+        <p class="subtitle">
+            Assign system roles and manage access permissions
+        </p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive user-table-wrapper">
+        <table class="table user-table">
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th class="text-center">Assign Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td class="email">@user.Email</td>
+                        <td class="text-center">
+                            <div class="role-actions">
+                                <a asp-action="AssignRole"
+                                   asp-route-userId="@user.Id"
+                                   asp-route-role="Admin"
+                                   class="role-btn admin">
+                                    Admin
+                                </a>
+
+                                <a asp-action="AssignRole"
+                                   asp-route-userId="@user.Id"
+                                   asp-route-role="HR"
+                                   class="role-btn hr">
+                                    HR
+                                </a>
+
+                                <a asp-action="AssignRole"
+                                   asp-route-userId="@user.Id"
+                                   asp-route-role="Employee"
+                                   class="role-btn employee">
+                                    Employee
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

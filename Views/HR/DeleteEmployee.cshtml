@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+@model SalarySlipCalc.Models.Employee
+
+<div class="delete-employee-container">
+
+    <div class="delete-card">
+
+        <!-- Icon -->
+        <div class="delete-icon">
+            ⚠️
+        </div>
+
+        <!-- Header -->
+        <h2>Delete Employee</h2>
+
+        <p class="delete-text">
+            Are you sure you want to permanently delete
+            <strong>@Model.FullName</strong>
+            <span class="email">(@Model.IdentityUser?.Email)</span>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone and will remove all associated salary data.
+        </p>
+
+        <!-- Actions -->
+        <form method="post" asp-action="DeleteEmployeeConfirmed" class="delete-actions">
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Employee
+            </button>
+
+            <a asp-action="Employees" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>

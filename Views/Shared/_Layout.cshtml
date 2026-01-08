@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SalarySlipCalc</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SalarySlipCalc.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm payroll-navbar mb-4">
+            <div class="container-fluid">
+
+                <!-- Brand -->
+                <a class="navbar-brand payroll-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    💼 SalarySlipCalc
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- LEFT SIDE LINKS -->
+                    <ul class="navbar-nav me-auto gap-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link payroll-link"
+                               asp-controller="Home"
+                               asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link payroll-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">Privacy</a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link admin"
+                                       asp-controller="Admin"
+                                       asp-action="Index">Admin Panel</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link admin"
+                                       asp-controller="Admin"
+                                       asp-action="Users">
+                                        Users
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link admin"
+                                       asp-controller="Admin"
+                                       asp-action="EmployeesReport">
+                                        Employees Report
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link admin"
+                                       asp-controller="Admin"
+                                       asp-action="SalarySlips">
+                                        Salary Slips
+                                    </a>
+                                </li>
+
+
+                            }
+
+                            if (User.IsInRole("HR"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link hr"
+                                       asp-controller="HR"
+                                       asp-action="CreateEmployee">
+                                        Manage Employees
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link hr"
+                                       asp-controller="HR"
+                                       asp-action="Employees">
+                                        Employees
+                                    </a>
+                                </li>
+                            }
+
+                            if (User.IsInRole("Employee"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link employee"
+                                       asp-controller="Employee"
+                                       asp-action="Profile">
+                                        My Profile
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link payroll-link employee"
+                                       asp-controller="Employee"
+                                       asp-action="MySalary">
+                                        My Salary
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <!-- RIGHT SIDE -->
+                    <div class="d-flex align-items-center">
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - SalarySlipCalc -
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

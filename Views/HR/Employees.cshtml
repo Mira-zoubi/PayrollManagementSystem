@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Employees";
+}
+
+@model List<SalarySlipCalc.Models.Employee>
+
+<div class="hr-employees-container">
+
+    <!-- Header -->
+    <div class="hr-employees-header">
+        <div>
+            <h2>Employees</h2>
+            <p class="subtitle">
+                Manage employee records and salary information
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a asp-action="CreateEmployee" class="btn btn-primary">
+                + Create Employee
+            </a>
+            <a asp-action="Report" class="btn btn-outline-secondary">
+                View Report
+            </a>
+        </div>
+    </div>
+
+    <!--  SEARCH FORM  -->
+    <form method="get"
+          asp-action="Employees"
+          class="employee-search-form">
+
+        <input type="text"
+               name="searchName"
+               value="@ViewBag.SearchName"
+               placeholder="Search employee by name..." />
+
+        <button type="submit" class="btn btn-outline-primary">
+            Search
+        </button>
+
+        @if (!string.IsNullOrEmpty(ViewBag.SearchName))
+        {
+            <a asp-action="Employees" class="btn btn-outline-secondary">
+                Reset
+            </a>
+        }
+    </form>
+
+    <!-- Table -->
+    <div class="table-responsive employees-table-wrapper">
+        <table class="table employees-table">
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th class="text-end">Net Salary</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No employees found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td class="email">@e.IdentityUser?.Email</td>
+                            <td class="name">@e.FullName</td>
+                            <td>
+                                <span class="department-badge">
+                                    @e.Department
+                                </span>
+                            </td>
+                            <td>@e.Position</td>
+                            <td class="text-end salary">
+                                @e.NetSalary.ToString("N2")
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="EditEmployee"
+                                   asp-route-id="@e.Id"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+                                <a asp-action="DeleteEmployee"
+                                   asp-route-id="@e.Id"
+                                   class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "My Salary";
+}
+
+@model SalarySlipCalc.Models.Employee
+
+<div class="employee-salary-container">
+
+    <!-- Header -->
+    <div class="employee-salary-header">
+        <h2>My Salary</h2>
+        <p class="subtitle">
+            Confidential salary information
+        </p>
+    </div>
+
+    @if (Model == null)
+    {
+        <p class="text-muted">No salary information available.</p>
+    }
+    else
+    {
+        <div class="salary-card">
+
+            <div class="salary-info">
+                <div>
+                    <label>Department</label>
+                    <span>@Model.Department</span>
+                </div>
+
+                <div>
+                    <label>Position</label>
+                    <span>@Model.Position</span>
+                </div>
+            </div>
+
+            <div class="net-salary-highlight">
+                <span>Net Salary</span>
+                <h3>@Model.NetSalary.ToString("N2")</h3>
+            </div>
+
+        </div>
+    }
+
+</div>
