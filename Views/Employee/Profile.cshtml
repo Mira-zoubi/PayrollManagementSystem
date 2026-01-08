@@ -14,14 +14,20 @@
         </p>
     </div>
 
-    @if (TempData["Success"] != null)
+    @if (TempData["Error"] != null)
     {
-        <div class="alert alert-success profile-alert">
-            @TempData["Success"]
+        <div class="alert alert-danger">
+            @TempData["Error"]
         </div>
     }
 
-    <form method="post" class="profile-form">
+
+    <form method="post"
+          asp-controller="Employee"
+          asp-action="Profile"
+          class="profile-form">
+
+
 
         <div class="form-group">
             <label asp-for="FullName"></label>

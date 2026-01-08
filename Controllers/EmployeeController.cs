@@ -35,14 +35,21 @@ namespace SalarySlipCalc.Controllers
             return View(employee);
         }
 
+     
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Profile(Employee input)
         {
             var user = await _userManager.GetUserAsync(User);
+
             var employee = await _context.Employees
                 .FirstOrDefaultAsync(e => e.IdentityUserId == user.Id);
 
-            if (employee == null) return NotFound();
+            if (employee == null)
+            {
+                TempData["Error"] = "Employee profile not found.";
+                return RedirectToAction(nameof(Profile));
+            }
 
             employee.FullName = input.FullName;
             employee.PhoneNumber = input.PhoneNumber;
@@ -54,6 +61,7 @@ namespace SalarySlipCalc.Controllers
 
             return RedirectToAction(nameof(Profile));
         }
+
 
         public async Task<IActionResult> MySalary()
         {

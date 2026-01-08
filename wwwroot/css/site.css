@@ -1196,3 +1196,141 @@ footer {
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
+/* ================================
+   HOME PAGE – HERO
+================================ */
+
+.home-hero {
+    min-height: 75vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 60px 40px;
+    border-radius: 24px;
+    margin-top: 20px;
+}
+
+.home-hero-content {
+    max-width: 650px;
+}
+
+.home-hero .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.home-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+    .home-hero h1 span {
+        color: #38bdf8;
+    }
+
+.home-hero .subtitle {
+    margin-top: 16px;
+    font-size: 1.05rem;
+    color: #cbd5f5;
+    line-height: 1.6;
+}
+
+.home-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 14px;
+}
+
+/* ================================
+   FEATURES
+================================ */
+
+.home-features {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 55px rgba(0, 0, 0, 0.14);
+    }
+
+    .feature-card h3 {
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #020617;
+    }
+
+    .feature-card p {
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+/* ================================
+   PRIVACY POLICY PAGE
+================================ */
+
+.privacy-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 10px;
+}
+
+/* Header */
+.privacy-header h1 {
+    font-weight: 800;
+    color: #020617;
+}
+
+.privacy-header .subtitle {
+    color: #64748b;
+    margin-top: 6px;
+    margin-bottom: 30px;
+}
+
+/* Card */
+.privacy-card {
+    background: #ffffff;
+    padding: 34px;
+    border-radius: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+    /* Sections */
+    .privacy-card section {
+        margin-bottom: 28px;
+    }
+
+    .privacy-card h3 {
+        font-weight: 700;
+        color: #020617;
+        margin-bottom: 10px;
+    }
+
+    .privacy-card p,
+    .privacy-card li {
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .privacy-card ul {
+        padding-left: 18px;
+    }
